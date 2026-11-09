@@ -113,11 +113,30 @@ body {
   animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@keyframes pulse-ring {
-  0%, 100% {
-    opacity: 1;
+/* Print styling for 2-page solution PDF export */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
   }
-  50% {
-    opacity: 0.5;
+  header, #view-promos, #view-ingest, #view-quality, .phone-viewport, .ambient-glow, .ambient-glow-2, button {
+    display: none !important;
+  }
+  #view-doc {
+    display: block !important;
+    width: 100% !important;
+  }
+  .glass-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+  }
+  h2, h3, h4, strong {
+    color: #000000 !important;
+  }
+  p, div, span {
+    color: #333333 !important;
   }
 }
+
