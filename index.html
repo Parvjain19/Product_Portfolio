@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuku PromoAI — Microdrama Promo Miner & Ranking Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="relative overflow-x-hidden antialiased">
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090a0f]/85 backdrop-blur-md px-4 lg:px-8 py-3.5 transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 p-[2px] shadow-lg shadow-purple-500/20">
+          <div class="w-full h-full bg-[#0d0f18] rounded-[10px] flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5 text-purple-400"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+              KUKU <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">PromoAI</span>
+            </h1>
+            <span class="px-2 py-0.5 text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-full">Problem 1 Solver</span>
+          </div>
+          <p class="text-xs text-slate-400">Microdrama Screenplay Promo Miner & Ranking Engine</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="downloadJsonBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-purple-400"></i>
+          <span>Raw Outputs (JSON)</span>
+        </button>
+        <button id="downloadCsvBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-pink-400"></i>
+          <span>Export CSV</span>
+        </button>
+        <a href="#doc-section" onclick="switchTab('doc')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white shadow-md shadow-purple-600/25 transition">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>2-Page Solution Doc</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Metric Ribbon -->
+  <section class="max-w-7xl mx-auto px-4 lg:px-8 pt-6 pb-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="glass-panel p-3.5 rounded-xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+          <i data-lucide="film" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-white tracking-tight">50 Ep</div>
+          <div class="text-[11px] text-slate-400">Season Pack Ingested</div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-white tracking-tight">6 Promos</div>
+          <div class="text-[11px] text-slate-400">Ranked by Virality Index</div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-white tracking-tight">41.8s</div>
+          <div class="text-[11px] text-slate-400">Avg Duration (20-60s Rule)</div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3.5 rounded-xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-white tracking-tight">$0.003</div>
+          <div class="text-[11px] text-slate-400">LLM Cost / Full Season</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <section class="max-w-7xl mx-auto px-4 lg:px-8 mb-5">
+    <div class="flex items-center gap-1.5 p-1 bg-white/5 border border-white/10 rounded-xl w-fit">
+      <button onclick="switchTab('promos')" id="tab-btn-promos" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition flex items-center gap-2 bg-purple-600 text-white shadow-sm">
+        <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
+        <span>Ranked Promos (Production Output)</span>
+      </button>
+      <button onclick="switchTab('ingest')" id="tab-btn-ingest" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition flex items-center gap-2 text-slate-400 hover:text-white">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        <span>Live Screenplay Ingestion</span>
+      </button>
+      <button onclick="switchTab('quality')" id="tab-btn-quality" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition flex items-center gap-2 text-slate-400 hover:text-white">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+        <span>Quality Audit (Where It Fails)</span>
+      </button>
+      <button onclick="switchTab('doc')" id="tab-btn-doc" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg transition flex items-center gap-2 text-slate-400 hover:text-white">
+        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+        <span>Solution Doc</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-8 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left / Center Section (Tabs) -->
+      <div class="lg:col-span-7 xl:col-span-8 space-y-6">
+        
+        <!-- TAB 1: RANKED PROMOS LIST -->
+        <div id="view-promos" class="space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-white/10">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span>Algorithmic Promo Priority Queue</span>
+                <span class="text-xs font-normal text-slate-400">(Optimized for TikTok / Reels Paid & Organic Growth)</span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">Sort by:</span>
+              <select id="sortSelect" class="bg-black/40 border border-white/10 rounded-lg text-xs text-white px-2.5 py-1">
+                <option value="virality">Virality Index (Weighted)</option>
+                <option value="hook">Hook Intensity</option>
+                <option value="cliffhanger">Cliffhanger Depth</option>
+                <option value="duration">Clip Duration</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cards Container -->
+          <div id="promosList" class="space-y-4">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </div>
+
+        <!-- TAB 2: LIVE SCREENPLAY INGESTION & PIPELINE CONFIG -->
+        <div id="view-ingest" class="hidden space-y-6">
+          <div class="glass-panel p-5 rounded-2xl border border-white/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i data-lucide="terminal" class="w-4 h-4 text-purple-400"></i>
+                  <span>Screenplay Parsing & Extraction Engine</span>
+                </h3>
+                <p class="text-xs text-slate-400">Drop in raw episode dialogue with timestamps to extract new promo clips</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="loadPreset1" class="text-xs px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-slate-300">Ep 1 Preset</button>
+                <button id="loadPreset2" class="text-xs px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-slate-300">Ep 5 Preset</button>
+              </div>
+            </div>
+
+            <!-- Text Input Area -->
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Raw Screenplay Text (with timestamps):</label>
+              <textarea id="screenplayInput" rows="9" class="w-full bg-black/50 border border-white/10 rounded-xl p-3 text-xs mono-font text-slate-200 focus:outline-none focus:border-purple-500 transition resize-none" placeholder="[00:00] SCENE START...
+[00:04] ELEANOR: 'You insolent orphan!' *SLAPS Maya hard across the cheek*..."></textarea>
+            </div>
+
+            <!-- Algorithm Hyperparameters -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 bg-black/30 rounded-xl border border-white/5">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-400">Hook Weight (0-3s)</span>
+                  <span id="hookWeightLabel" class="text-purple-400 font-semibold">40%</span>
+                </div>
+                <input id="hookWeightSlider" type="range" min="10" max="60" value="40" class="w-full accent-purple-500">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-400">Cliffhanger Weight</span>
+                  <span id="cliffWeightLabel" class="text-pink-400 font-semibold">35%</span>
+                </div>
+                <input id="cliffWeightSlider" type="range" min="10" max="60" value="35" class="w-full accent-pink-500">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-slate-400">Standalone Clarity</span>
+                  <span id="clarityWeightLabel" class="text-cyan-400 font-semibold">25%</span>
+                </div>
+                <input id="clarityWeightSlider" type="range" min="10" max="60" value="25" class="w-full accent-cyan-500">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="cpu" class="w-3.5 h-3.5 text-green-400"></i>
+                Heuristic tokenizer & regex boundary validator active
+              </span>
+              <button id="runExtractBtn" class="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white shadow-lg shadow-purple-600/30 flex items-center gap-2">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Mine Promo Clip</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: QUALITY AUDIT (WHERE IT FAILS) -->
+        <div id="view-quality" class="hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/10 space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold mb-2">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                Assignment Prompt Task 3 Requirement
+              </div>
+              <h2 class="text-xl font-bold text-white tracking-tight">Quality Checking: Where Does the Tool Pick Badly?</h2>
+              <p class="text-xs text-slate-300 mt-1">Honest assessment of failure modes, false-positive vulnerabilities, and the engineering mitigations required for enterprise scale.</p>
+            </div>
+
+            <!-- Failure Mode 1 -->
+            <div class="p-4 rounded-xl bg-red-500/5 border border-red-500/20 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xs font-bold">1</span>
+                <h4 class="text-sm font-bold text-red-200">The "Exposition Shouting" False Positive</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Failure:</strong> Two characters shouting corporate jargon or complex backstory ("Our offshore subsidiary in Zurich lost $40 million!") scores artificially high on emotional sentiment regex, but visually it is two people standing still in a boardroom with zero kinetic motion.
+              </p>
+              <div class="text-[11px] p-2.5 rounded bg-black/40 text-emerald-400 border border-white/5 flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span><strong>Mitigation:</strong> Enforce strict stage-direction verb weighting (e.g., <code>slap</code>, <code>shoves</code>, <code>gun</code>, <code>kiss</code>, <code>tears</code>) over pure dialogue volume.</span>
+              </div>
+            </div>
+
+            <!-- Failure Mode 2 -->
+            <div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold">2</span>
+                <h4 class="text-sm font-bold text-amber-200">The Silent Prop Cliffhanger Trap</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Failure:</strong> In a screenplay, an extreme dramatic reveal may be scripted with just 3 words: <code>[00:48] She looks down.</code> On screen, the camera zooms into a positive pregnancy test or a bloody signet ring. Pure text LLMs miss this because the dialogue text token density is nearly zero.
+              </p>
+              <div class="text-[11px] p-2.5 rounded bg-black/40 text-emerald-400 border border-white/5 flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span><strong>Mitigation:</strong> Keyframe vision pipeline integration (Whisper + CLIP / Gemini 1.5 Pro multimodal) to verify visual object saliency on final video cuts.</span>
+              </div>
+            </div>
+
+            <!-- Failure Mode 3 -->
+            <div class="p-4 rounded-xl bg-purple-500/5 border border-purple-500/20 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs font-bold">3</span>
+                <h4 class="text-sm font-bold text-purple-200">Cross-Episode Continuity Disconnects</h4>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">Failure:</strong> When stitching multi-segment promos across episode boundaries (e.g. Episode 29 ending into Episode 30 opening), character wardrobe or lighting shifts (night to day, hospital gown to business suit) can cause severe visual disorientation for cold viewers.
+              </p>
+              <div class="text-[11px] p-2.5 rounded bg-black/40 text-emerald-400 border border-white/5 flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span><strong>Mitigation:</strong> Slugline scene tag verification (e.g. matching <code>[INT. HOSPITAL - NIGHT]</code>) before permitting automatic segment splicing.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COMPLETE SOLUTION DOC (RENDERED) -->
+        <div id="view-doc" class="hidden space-y-6">
+          <div class="glass-panel p-6 lg:p-8 rounded-2xl border border-white/10 space-y-6 text-slate-300 text-xs leading-relaxed">
+            <div class="border-b border-white/10 pb-4">
+              <span class="text-[11px] uppercase tracking-wider text-purple-400 font-bold">Full Assignment Writeup</span>
+              <h2 class="text-xl font-extrabold text-white mt-1">Problem 1: Find the Promos — Technical Strategy & Scalability Spec</h2>
+              <div class="flex items-center gap-4 mt-2 text-[11px] text-slate-400">
+                <span>By Parv Jain</span>
+                <span>•</span>
+                <span>Format: Vertical Microdrama (Kuku / ReelShort / DramaBox)</span>
+                <span>•</span>
+                <span>Target: 2-Page Evaluation Doc</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wide text-purple-300">1. Problem Framing & Scoping</h3>
+              <p>
+                Microdrama viewers decide whether to keep watching in under 3 seconds. Unlike traditional TV promos that build mood slowly, vertical microdrama trailers must deploy instant physical or status shock in seconds 0 to 3, sustain narrative comprehension without backstory, and cut abruptly at peak unresolved jeopardy (20–60s sweet spot).
+              </p>
+              <p>
+                To eliminate the manual 4-hour review per show, our engine automates candidate segmentation via deterministic heuristic boundary filtering followed by LLM-based hook and cliffhanger intensity scoring.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wide text-pink-300">2. The 3-Stage Pipeline</h3>
+              <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 space-y-2 mono-font text-[11px]">
+                <div class="text-purple-400 font-semibold">[Stage 1: Rule-Based Windowing]</div>
+                <div class="text-slate-400">Tokenizes timestamp markers, flags physical conflict cues (slap, blood, gunshot, DNA, divorce), and computes candidate 20-60s contiguous ranges.</div>
+                <div class="text-pink-400 font-semibold mt-2">[Stage 2: Semantic Hook & Cliffhanger Scoring]</div>
+                <div class="text-slate-400">LLM evaluates the first 3 seconds for immediate visual/auditory stopping power, and the final 5 seconds for unresolved narrative tension.</div>
+                <div class="text-cyan-400 font-semibold mt-2">[Stage 3: Composite Virality Index & Ranker]</div>
+                <div class="text-slate-400">V = 0.40 * Hook + 0.35 * Cliffhanger + 0.25 * Standalone_Clarity. Promos are ranked and routed to TikTok vs. Meta Reels.</div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wide text-cyan-300">3. Unit Economics & Production Scaling</h3>
+              <p>
+                A standard 50-episode microdrama screenplay has ~20,000 tokens. Using fast token-efficient models (Gemini 1.5 Flash / Claude Haiku) at $0.075 per 1M tokens, the compute cost to parse an entire 50-episode show is <strong>under $0.003</strong>.
+              </p>
+              <p>
+                Even processing 100 shows per month costs less than $1 in API compute, while saving an editorial team ~400 hours of manual scrubbing.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Interactive 9:16 Vertical Simulator & Inspector -->
+      <div class="lg:col-span-5 xl:col-span-4 space-y-5 sticky top-20">
+        
+        <!-- Phone Simulator Container -->
+        <div class="glass-panel p-5 rounded-3xl border border-white/10 flex flex-col items-center">
+          <div class="w-full flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-purple-400"></i>
+              <span>9:16 Feed Simulator</span>
+            </span>
+            <span id="activePromoBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-semibold">
+              Promo #1 (Ep 1)
+            </span>
+          </div>
+
+          <!-- Physical Phone Frame -->
+          <div class="phone-viewport relative flex flex-col justify-between text-white select-none">
+            <div class="phone-notch"></div>
+            
+            <!-- Video background mockup with dynamic gradient -->
+            <div id="simBackground" class="absolute inset-0 bg-gradient-to-b from-purple-900/60 via-slate-900 to-black z-0 transition-all duration-700"></div>
+            
+            <!-- Top HUD overlay (TikTok/Reels style) -->
+            <div class="relative z-10 pt-7 px-4 flex items-center justify-between text-[11px] text-white/80">
+              <span class="font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span id="simTimeLabel">00:04</span> / <span id="simTotalLabel">00:42</span>
+              </span>
+              <div id="hookIndicator" class="px-2 py-0.5 rounded-full bg-red-600 text-[10px] font-extrabold uppercase tracking-wider text-white hook-pulse">
+                HOOK ZONE (0-3s)
+              </div>
+            </div>
+
+            <!-- Center dramatic action representation -->
+            <div class="relative z-10 px-5 text-center my-auto space-y-3">
+              <div id="simIconBox" class="w-14 h-14 mx-auto rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-xl">
+                <i data-lucide="zap" id="simCenterIcon" class="w-7 h-7 text-amber-400"></i>
+              </div>
+              <div id="simActionSlug" class="text-xs font-extrabold tracking-wide text-amber-300 uppercase px-2">
+                *SLAPS MAYA ACROSS THE FACE*
+              </div>
+              <div id="simDialogueBox" class="p-3 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs text-white leading-relaxed min-h-[60px] flex items-center justify-center">
+                "You insolent orphan! Red wine splashes the ballroom floor..."
+              </div>
+            </div>
+
+            <!-- Bottom Feed Info & Progress Bar -->
+            <div class="relative z-10 p-4 space-y-2.5 bg-gradient-to-t from-black via-black/80 to-transparent">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-[10px] font-bold">K</div>
+                <div>
+                  <div class="text-[11px] font-bold text-white flex items-center gap-1">
+                    @kuku_microdramas <i data-lucide="check-circle" class="w-3 h-3 text-cyan-400"></i>
+                  </div>
+                  <div class="text-[10px] text-slate-400" id="simTitleLabel">The Slap & The Black Card</div>
+                </div>
+              </div>
+
+              <!-- Live Progress Bar -->
+              <div class="w-full bg-white/20 h-1 rounded-full overflow-hidden">
+                <div id="simProgressBar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-[10%] transition-all duration-300"></div>
+              </div>
+
+              <!-- Controls -->
+              <div class="flex items-center justify-between pt-1">
+                <button id="simPlayBtn" class="flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white transition">
+                  <i data-lucide="play" class="w-3 h-3"></i>
+                  <span id="simPlayText">Simulate Clip</span>
+                </button>
+                <span class="text-[10px] text-slate-400 mono-font" id="simSegmentTag">Ep 1 [00:04 - 00:46]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Copy Timestamps Action -->
+          <div class="w-full mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-slate-400">Editor EDL Export:</span>
+            <button id="copyTimestampBtn" class="flex items-center gap-1 px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-slate-200 transition font-medium text-[11px]">
+              <i data-lucide="copy" class="w-3 h-3 text-purple-400"></i>
+              <span id="copyTimestampText">Copy Timestamps</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
