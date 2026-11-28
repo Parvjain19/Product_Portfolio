@@ -1,13 +1,91 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>kage-landing</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parv Jain — Product Portfolio</title>
+<meta name="description" content="Step into Parv Jain's product room: RoamPilot, product decks, experience and resume.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="locked">
+<canvas id="room" aria-hidden="true"></canvas>
+
+<div id="intro">
+  <p class="kicker">Parv Jain · Product</p>
+  <h1>Come into my room.</h1>
+  <p>This is where I work out why people do what they do.</p>
+  <button id="enter" type="button">Open the door →</button>
+</div>
+
+<header id="nav">
+  <a href="#hello" class="brand">Parv Jain</a>
+  <nav><a href="#roam">RoamPilot</a><a href="#decks">Decks</a><a href="#experience">Experience</a><a href="#resume">Resume</a></nav>
+</header>
+
+<main>
+<section id="hello" data-view="desk"><div class="panel">
+  <p class="kicker">Welcome in</p>
+  <h2>I like product work because it starts with <em>people</em>.</h2>
+  <p>A product manager decides which problem is worth solving, for whom, and how we will know it worked. Economics taught me to ask what someone's incentives are. Product work lets me test the answer.</p>
+  <ol class="loop"><li><b>Watch</b>Where does behaviour break?</li><li><b>Explain</b>What friction causes it?</li><li><b>Choose</b>What gets fixed first?</li><li><b>Prove</b>Which metric would show I'm wrong?</li></ol>
+  <p class="hint">Scroll to look around ↓</p>
+</div></section>
+
+<section id="roam" data-view="screen"><div class="panel">
+  <p class="kicker">On my screen · Self-built, 0→1</p>
+  <h2>RoamPilot</h2>
+  <p>An AI travel planner that turns a described journey into a plan a traveller can use.</p>
+  <dl><dt>Problem</dt><dd>Planning is scattered across notes, generic AI answers and booking tabs.</dd>
+  <dt>My role</dt><dd>Product owner and technical builder: journey mapping across 4 traveller archetypes, MVP scope and build.</dd>
+  <dt>Prioritisation</dt><dd>Severity × blast radius × effort. Trust, budget correctness and recovery came before monetisation features.</dd>
+  <dt>How I judge it</dt><dd>Targets: ≥97% trips free of terminal failure and ≥85% verified-place coverage.</dd></dl>
+  <a class="btn" href="https://roampilot-client.vercel.app/" target="_blank" rel="noopener">Try the live product ↗</a>
+</div></section>
+
+<section id="decks" data-view="wall"><div class="panel wide">
+  <p class="kicker">On my wall</p>
+  <h2>Product decks</h2>
+  <p>Case competitions and hiring assignments: proposals and estimates, not launched products. Pick one here or from the wall.</p>
+  <div class="cards"><a class="card" href="/work/files/bluestone-lenskart.pdf" target="_blank" rel="noopener">
+<img src="/work/img/bluestone-lenskart.jpg" alt="Cover of the BlueStone × Lenskart deck" loading="lazy">
+<span class="tag">Partnership strategy · MT assessment</span><h3>BlueStone × Lenskart</h3><p>Would a woman who chooses frames with care choose earrings to match?</p><p class="out">A ₹20 lakh pilot plan with gates before scaling <b>Open deck ↗</b></p></a><a class="card" href="/work/files/hilabs-carelens.pdf" target="_blank" rel="noopener">
+<img src="/work/img/hilabs-carelens.jpg" alt="Cover of the HiLabs CareLens deck" loading="lazy">
+<span class="tag">Healthcare workflow · APM case</span><h3>HiLabs CareLens</h3><p>Nurses assemble late, conflicting data before they can help anyone.</p><p class="out">Nine features, prioritised with Kano, RICE and MoSCoW <b>Open deck ↗</b></p></a><a class="card" href="/work/files/meesho-dice.pdf" target="_blank" rel="noopener">
+<img src="/work/img/meesho-dice.jpg" alt="Cover of the Meesho DICE S3 deck" loading="lazy">
+<span class="tag">Marketplace supply · with Divyaman Pal, Adiba Khan</span><h3>Meesho DICE S3</h3><p>Thin-margin manufacturers cannot absorb failed orders.</p><p class="out">Show demand before asking the seller to commit <b>Open deck ↗</b></p></a><a class="card" href="/work/files/giva-ship-from-store.pdf" target="_blank" rel="noopener">
+<img src="/work/img/giva-ship-from-store.jpg" alt="Cover of the GIVA Ship-from-Store deck" loading="lazy">
+<span class="tag">Omnichannel · APM assignment</span><h3>GIVA Ship-from-Store</h3><p>Online orders can fail while a nearby store holds the piece.</p><p class="out">Routing rules, staff incentives and store-app screens <b>Open deck ↗</b></p></a><a class="card" href="/work/files/dawaroute-funnel.pdf" target="_blank" rel="noopener">
+<img src="/work/img/dawaroute-funnel.jpg" alt="Cover of the Dawaroute deck" loading="lazy">
+<span class="tag">Funnel analysis · Analyst assignment</span><h3>Dawaroute</h3><p>Tier-2 users drop at finding and paying, more than at price.</p><p class="out">A six-week experiment plan <b>Open deck ↗</b></p></a><a class="card" href="/work/files/groww-voice-app.pdf" target="_blank" rel="noopener">
+<img src="/work/img/groww-voice-app.jpg" alt="Cover of the Voice app for wholesale deck" loading="lazy">
+<span class="tag">0→1 product · Groww assignment</span><h3>Voice app for wholesale</h3><p>My father should be able to run follow-ups by speaking once.</p><p class="out">Write-up, evals and a working prototype <b>Open deck ↗</b></p></a><a class="card" href="/work/files/sharechat-quicktv.pdf" target="_blank" rel="noopener">
+<img src="/work/img/sharechat-quicktv.jpg" alt="Cover of the ShareChat QuickTV deck" loading="lazy">
+<span class="tag">Market entry · Assignment</span><h3>ShareChat QuickTV</h3><p>Which stories and partners would work in Indonesia?</p><p class="out">Sizing, content strategy and partner choice <b>Open deck ↗</b></p></a><a class="card" href="/work/files/kuku-promo-finder.pdf" target="_blank" rel="noopener">
+<img src="/work/img/kuku-promo-finder.jpg" alt="Cover of the Kuku Promo Finder deck" loading="lazy">
+<span class="tag">AI product · Assignment</span><h3>Kuku Promo Finder</h3><p>Editors watch every episode to find promo clips.</p><p class="out">20 ranked promos, with a human approving <b>Open deck ↗</b></p></a></div>
+</div></section>
+
+<section id="experience" data-view="board"><div class="panel">
+  <p class="kicker">On my board · Shipped at work</p>
+  <h2>Experience</h2>
+  <article><h3>Helium <span>Product &amp; AI Engineering Intern</span></h3>
+  <ul><li>Took an inbound AI voice bot 0→1 in 2 days; it resolved about 65% of calls without an agent.</li>
+  <li>Analysed 39K+ monthly checkout sessions to locate payment-stage drop-off.</li>
+  <li>Designed WhatsApp and voice recovery across 11,300+ leads.</li></ul></article>
+  <article><h3>ICICI Prudential <span>Data Science Intern</span></h3>
+  <ul><li>Built a pincode affluence score from public data to help prioritise where agents spend time.</li></ul></article>
+  <article><h3>Spotify India <span>Academic strategy · not deployed</span></h3>
+  <ul><li>150+ survey data points, 4 personas, MoSCoW and RICE prioritisation.</li></ul></article>
+</div></section>
+
+<section id="resume" data-view="paper"><div class="panel">
+  <p class="kicker">On my desk</p>
+  <h2>Take my resume with you.</h2>
+  <a href="/work/files/Parv_Jain_Resume.pdf" target="_blank" rel="noopener"><img class="cv" src="/work/img/Parv_Jain_Resume.jpg" alt="Resume preview" loading="lazy"></a>
+  <p><a class="btn" href="/work/files/Parv_Jain_Resume.pdf" download>Download resume ↓</a></p>
+  <p class="contact"><a href="mailto:parvja23@iitk.ac.in">parvja23@iitk.ac.in</a> · <a href="https://www.linkedin.com/in/parv-jain-405b28281/" target="_blank" rel="noopener">LinkedIn</a></p>
+</div></section>
+</main>
+<script type="module" src="/src/room/main.js"></script>
+</body>
 </html>
